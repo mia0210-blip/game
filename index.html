@@ -1,458 +1,300 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="dark">
+<html lang="zh-Hant" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的遊戲基地 | Cyber Arcade Lobby</title>
-    <!-- 載入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 載入 Google Fonts：Orbitron (科幻英數字體) 與 Noto Sans TC (繁體中文字體) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind 配置，支援深色模式與自訂字體 -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans TC"', 'sans-serif'],
-                        cyber: ['"Orbitron"', '"Noto Sans TC"', 'sans-serif'],
-                    },
-                    colors: {
-                        cyber: {
-                            dark: '#070913',
-                            card: '#0f1426',
-                            purple: '#a855f7',
-                            cyan: '#06b6d4',
-                            pink: '#ec4899'
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-8px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yi的遊戲基地</title>
+  <style>
+    /* 顏色變數：預設深色電玩模式 */
+    :root {
+      --bg-color: #0b0e17;
+      --bg-gradient: radial-gradient(circle at 20% 20%, #1a1f3c 0%, #0b0e17 60%),
+                     radial-gradient(circle at 80% 80%, #231134 0%, #0b0e17 60%);
+      --card-bg: rgba(20, 26, 46, 0.85);
+      --card-border: rgba(0, 242, 254, 0.25);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-1: #00f2fe;
+      --accent-2: #a855f7;
+      --accent-3: #ff007f;
+      --btn-text: #0b0e17;
+      --shadow-glow: 0 0 20px rgba(0, 242, 254, 0.3);
+      --grid-line: rgba(255, 255, 255, 0.04);
+    }
 
-    <!-- 自訂電競視覺特效與背景網格 -->
-    <style>
-        /* 電競背景網格特效 */
-        .cyber-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(168, 85, 247, 0.08) 1px, transparent 1px);
-        }
-        html:not(.dark) .cyber-grid {
-            background-image: 
-                linear-gradient(to right, rgba(6, 182, 212, 0.12) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(168, 85, 247, 0.12) 1px, transparent 1px);
-        }
+    /* 淺色模式變數（可透過右上角按鈕切換） */
+    [data-theme="light"] {
+      --bg-color: #f0f4f8;
+      --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #fce7f3 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(99, 102, 241, 0.25);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-1: #0284c7;
+      --accent-2: #7e22ce;
+      --accent-3: #e11d48;
+      --btn-text: #ffffff;
+      --shadow-glow: 0 10px 25px rgba(99, 102, 241, 0.2);
+      --grid-line: rgba(15, 23, 42, 0.05);
+    }
 
-        /* 霓虹文字發光 */
-        .neon-text-cyan {
-            text-shadow: 0 0 10px rgba(6, 182, 212, 0.6), 0 0 25px rgba(6, 182, 212, 0.4);
-        }
-        .neon-text-purple {
-            text-shadow: 0 0 10px rgba(168, 85, 247, 0.6), 0 0 25px rgba(168, 85, 247, 0.4);
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* 卡片霓虹發光與懸停光暈 */
-        .game-card-cyan {
-            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .game-card-cyan:hover {
-            transform: translateY(-8px) scale(1.015);
-            box-shadow: 0 15px 35px -5px rgba(6, 182, 212, 0.35), 0 0 15px rgba(6, 182, 212, 0.5) inset;
-        }
+    body {
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        var(--bg-gradient);
+      background-size: 40px 40px, 40px 40px, cover;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background 0.3s ease, color 0.3s ease;
+      padding: 20px;
+    }
 
-        .game-card-purple {
-            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .game-card-purple:hover {
-            transform: translateY(-8px) scale(1.015);
-            box-shadow: 0 15px 35px -5px rgba(168, 85, 247, 0.35), 0 0 15px rgba(168, 85, 247, 0.5) inset;
-        }
+    /* 頂部導覽列 */
+    header {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
 
-        /* 掃描線微質感 */
-        .scanline {
-            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.12) 50%, rgba(0,0,0,0.12));
-            background-size: 100% 4px;
-        }
-    </style>
+    .theme-toggle {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-1);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
+    }
+
+    /* 主標題區 */
+    .hero {
+      text-align: center;
+      margin: 20px 0 45px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      border: 1px solid var(--accent-1);
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: rgba(0, 242, 254, 0.08);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+    }
+
+    /* 遊戲卡片容器 */
+    .game-grid {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-bottom: 50px;
+    }
+
+    /* 單張遊戲卡片 */
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    }
+
+    .game-card.card-dice::before {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-1);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), var(--shadow-glow);
+    }
+
+    .game-card.card-dice:hover {
+      border-color: var(--accent-3);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 0, 127, 0.35);
+    }
+
+    .card-icon {
+      font-size: 3.4rem;
+      margin-bottom: 16px;
+      display: inline-block;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+    }
+
+    .game-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .game-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    /* 開始遊玩按鈕 */
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--btn-text);
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card.card-dice .play-btn {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
+      color: #ffffff;
+    }
+
+    .play-btn:hover {
+      filter: brightness(1.12);
+      transform: scale(1.02);
+      box-shadow: 0 0 18px rgba(0, 242, 254, 0.45);
+    }
+
+    .game-card.card-dice .play-btn:hover {
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.45);
+    }
+
+    /* 頁尾 */
+    footer {
+      margin-top: auto;
+      padding: 20px 0 10px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-slate-100 dark:bg-cyber-dark text-slate-900 dark:text-slate-100 cyber-grid transition-colors duration-300 flex flex-col justify-between relative overflow-x-hidden selection:bg-cyan-500 selection:text-white">
+<body>
 
-    <!-- 背景環境光暈裝飾 -->
-    <div class="fixed top-[-15%] left-[-10%] w-96 h-96 bg-cyan-500/20 dark:bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
-    <div class="fixed bottom-[-15%] right-[-10%] w-96 h-96 bg-purple-600/20 dark:bg-purple-600/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+  <header>
+    <button class="theme-toggle" id="themeToggle" aria-label="切換深色或淺色模式">
+      ☀️ 淺色模式
+    </button>
+  </header>
 
-    <!-- 頂部電競導航列 (HUD Header) -->
-    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4 z-10">
-        <!-- 左側系統狀態徽章 -->
-        <div class="flex items-center gap-3 bg-white/80 dark:bg-cyber-card/80 backdrop-blur-md border border-slate-200 dark:border-cyan-500/30 px-4 py-2 rounded-2xl shadow-sm">
-            <span class="relative flex h-3 w-3">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-            </span>
-            <span class="font-cyber text-xs sm:text-sm font-bold tracking-wider text-slate-700 dark:text-cyan-300 uppercase">
-                LOBBY ONLINE // SERVER: TW-01
-            </span>
+  <main>
+    <section class="hero">
+      <div class="badge">GAME LOBBY</div>
+      <h1>yi的遊戲基地</h1>
+      <p class="subtitle">選擇一款遊戲，立即展開你的精彩對決！</p>
+    </section>
+
+    <section class="game-grid">
+      <!-- 遊戲卡片 1：猜拳終極大對決 -->
+      <article class="game-card">
+        <div>
+          <div class="card-icon">✊✌️🖐️</div>
+          <h2 class="game-title">猜拳終極大對決</h2>
+          <p class="game-desc">
+            經典的剪刀、石頭、布升級對戰！考驗你的直覺與預判能力，看誰能搶先拿下勝利。
+          </p>
         </div>
+        <a href="rps.html" class="play-btn">▶ 開始遊玩</a>
+      </article>
 
-        <!-- 右側功能按鈕群：編輯名字 + 深淺色模式切換 -->
-        <div class="flex items-center gap-2 sm:gap-3">
-            <!-- 修改玩家名稱按鈕 -->
-            <button onclick="openNameModal()" class="flex items-center gap-2 bg-white/90 dark:bg-cyber-card/90 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 text-slate-700 dark:text-cyan-300 border border-slate-300 dark:border-cyan-500/40 px-3.5 py-2 rounded-2xl text-sm font-bold transition-all shadow-sm hover:shadow-cyan-500/20 active:scale-95" title="點擊修改基地主人名稱">
-                <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                </svg>
-                <span>設定玩家名稱</span>
-            </button>
-
-            <!-- 深色 / 淺色模式切換按鈕 -->
-            <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2.5 rounded-2xl bg-white/90 dark:bg-cyber-card/90 hover:bg-purple-50 dark:hover:bg-purple-950/50 border border-slate-300 dark:border-purple-500/40 text-slate-700 dark:text-purple-300 transition-all shadow-sm hover:shadow-purple-500/20 active:scale-95" aria-label="切換深色或淺色模式" title="切換深色 / 淺色模式">
-                <!-- 太陽圖示 (淺色模式顯示) -->
-                <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-                <!-- 月亮圖示 (深色模式顯示) -->
-                <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
-            </button>
+      <!-- 遊戲卡片 2：擲雙骰子大對決 -->
+      <article class="game-card card-dice">
+        <div>
+          <div class="card-icon">🎲🎲</div>
+          <h2 class="game-title">擲雙骰子大對決</h2>
+          <p class="game-desc">
+            運氣與心跳的極限碰撞！一次擲出兩顆骰子比大小，看看今天的幸運之神是否站在你這邊。
+          </p>
         </div>
-    </header>
+        <a href="dice.html" class="play-btn">▶ 開始遊玩</a>
+      </article>
+    </section>
+  </main>
 
-    <!-- 主要大廳內容區 -->
-    <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 z-10 flex-grow flex flex-col justify-center">
-        
-        <!-- 玩家歡迎橫幅與可點擊編輯的主標題 -->
-        <section class="text-center mb-12 sm:mb-16">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/15 to-purple-500/15 border border-cyan-500/30 text-cyan-600 dark:text-cyan-300 text-xs sm:text-sm font-cyber font-bold tracking-widest uppercase mb-4">
-                <span>⚡ WELCOME TO THE ARENA ⚡</span>
-            </div>
+  <footer>
+    © 2026 yi的遊戲基地 ｜ Enjoy the Game
+  </footer>
 
-            <!-- 互動式可點擊修改的標題 -->
-            <div class="group relative inline-block max-w-full">
-                <h1 onclick="openNameModal()" class="cursor-pointer text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight transition-transform duration-200 hover:scale-[1.02]" title="點擊即可直接修改你的名字！">
-                    <span id="playerNameDisplay" class="bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 dark:from-cyan-300 dark:via-sky-400 dark:to-purple-400 bg-clip-text text-transparent neon-text-cyan border-b-2 border-dashed border-cyan-500/50 pb-1">（填入你的名字）</span><span class="text-slate-800 dark:text-white">的遊戲基地</span>
-                </h1>
-                
-                <!-- 懸停提示小標籤 -->
-                <div onclick="openNameModal()" class="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 cursor-pointer transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                    </svg>
-                    <span>點擊上方名字即可自訂專屬稱號（自動儲存）</span>
-                </div>
-            </div>
+  <script>
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
 
-            <p class="mt-4 max-w-2xl mx-auto text-slate-600 dark:text-slate-300 text-base sm:text-lg font-medium">
-                選擇下方的對戰模式，準備好迎接心跳加速的終極對決了嗎？
-            </p>
-        </section>
-
-        <!-- 遊戲卡片雙欄網格 (Responsive Grid) -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto w-full">
-
-            <!-- 遊戲卡片 1：猜拳終極大對決 -->
-            <article class="game-card-cyan group relative rounded-3xl bg-white/95 dark:bg-cyber-card/90 backdrop-blur-xl border-2 border-cyan-500/40 dark:border-cyan-400/50 p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-xl">
-                <!-- 卡片頂部裝飾光條 -->
-                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400"></div>
-                
-                <!-- 背景浮水印裝飾 -->
-                <div class="absolute -right-8 -bottom-8 opacity-5 dark:opacity-10 pointer-events-none transform group-hover:rotate-12 transition-transform duration-500">
-                    <svg class="w-48 h-48 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                    </svg>
-                </div>
-
-                <div>
-                    <!-- 卡片頂部標籤與難度星級 -->
-                    <div class="flex items-center justify-between gap-2 mb-6">
-                        <span class="px-3 py-1 rounded-xl bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 font-cyber text-xs font-bold tracking-wider">
-                            GAME 01 // STRATEGY
-                        </span>
-                        <span class="text-xs font-bold text-amber-500 flex items-center gap-1">
-                            <span>熱血度</span>
-                            <span>★★★★★</span>
-                        </span>
-                    </div>
-
-                    <!-- 遊戲專屬發光圖示容器 -->
-                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/40 flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform duration-300 animate-float">
-                        <!-- 猜拳剪刀石頭布組合 SVG 圖示 -->
-                        <svg class="w-11 h-11 text-cyan-600 dark:text-cyan-300 drop-shadow-[0_0_8px_rgba(6,182,212,0.8)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
-                        </svg>
-                    </div>
-
-                    <!-- 遊戲名稱 -->
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
-                        猜拳終極大對決
-                    </h2>
-
-                    <!-- 簡短熱血遊戲介紹 -->
-                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
-                        剪刀、石頭、布的極限心理博弈！看穿對手的出招節奏，在電光石火的瞬間做出致命決斷，連勝稱霸全場成為猜拳之王！
-                    </p>
-                </div>
-
-                <!-- 開始遊玩按鈕 -->
-                <div class="pt-2">
-                    <a href="https://github.com/mia0210-blip/3" target="_blank" rel="noopener noreferrer" onclick="showLaunchToast('猜拳終極大對決')" class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black text-base sm:text-lg tracking-wide shadow-lg shadow-cyan-500/30 hover:shadow-cyan-400/50 transition-all duration-200 active:scale-[0.98]">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <span>開始遊玩</span>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 遊戲卡片 2：擲雙骰子大對決 -->
-            <article class="game-card-purple group relative rounded-3xl bg-white/95 dark:bg-cyber-card/90 backdrop-blur-xl border-2 border-purple-500/40 dark:border-purple-400/50 p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-xl">
-                <!-- 卡片頂部裝飾光條 -->
-                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500"></div>
-
-                <!-- 背景浮水印裝飾 -->
-                <div class="absolute -right-8 -bottom-8 opacity-5 dark:opacity-10 pointer-events-none transform group-hover:-rotate-12 transition-transform duration-500">
-                    <svg class="w-48 h-48 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5S17.33 9 16.5 9z"/>
-                    </svg>
-                </div>
-
-                <div>
-                    <!-- 卡片頂部標籤與刺激度星級 -->
-                    <div class="flex items-center justify-between gap-2 mb-6">
-                        <span class="px-3 py-1 rounded-xl bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 font-cyber text-xs font-bold tracking-wider">
-                            GAME 02 // LUCKY DICE
-                        </span>
-                        <span class="text-xs font-bold text-pink-500 flex items-center gap-1">
-                            <span>刺激度</span>
-                            <span>★★★★★</span>
-                        </span>
-                    </div>
-
-                    <!-- 遊戲專屬發光圖示容器 -->
-                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-600/20 border border-purple-400/40 flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform duration-300 animate-float" style="animation-delay: 1.5s;">
-                        <!-- 雙骰子 SVG 圖示 -->
-                        <svg class="w-11 h-11 text-purple-600 dark:text-purple-300 drop-shadow-[0_0_8px_rgba(168,85,247,0.8)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="11" height="11" rx="2.5" />
-                            <circle cx="6.5" cy="6.5" r="0.8" fill="currentColor" />
-                            <circle cx="10.5" cy="10.5" r="0.8" fill="currentColor" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 9h4.5A2.5 2.5 0 0121 11.5v7a2.5 2.5 0 01-2.5 2.5h-7A2.5 2.5 0 019 18.5V14" />
-                            <circle cx="15" cy="15" r="0.8" fill="currentColor" />
-                            <circle cx="18" cy="18" r="0.8" fill="currentColor" />
-                            <circle cx="18" cy="12" r="0.8" fill="currentColor" />
-                        </svg>
-                    </div>
-
-                    <!-- 遊戲名稱 -->
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-3 group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
-                        擲雙骰子大對決
-                    </h2>
-
-                    <!-- 簡短刺激遊戲介紹 -->
-                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
-                        命運雙骰一觸即發！屏息凝神擲出關鍵點數，拼手氣更拼膽識，在驚心動魄的點數較量中逆轉戰局、奪下最終勝利！
-                    </p>
-                </div>
-
-                <!-- 開始遊玩按鈕 -->
-                <div class="pt-2">
-                    <a href="file:///C:/Users/user/Downloads/dice.html" onclick="handleLocalFileClick(event)" class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-black text-base sm:text-lg tracking-wide shadow-lg shadow-purple-500/30 hover:shadow-purple-400/50 transition-all duration-200 active:scale-[0.98]">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <span>開始遊玩</span>
-                    </a>
-                </div>
-            </article>
-
-        </section>
-    </main>
-
-    <!-- 底部頁尾資訊 -->
-    <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 z-10 border-t border-slate-200/60 dark:border-slate-800/80">
-        <p class="font-cyber tracking-wider">
-            SYSTEM READY // <span id="footerPlayerName" class="text-cyan-600 dark:text-cyan-400 font-bold">（填入你的名字）</span>'S GAME HUB &copy; 2026
-        </p>
-    </footer>
-
-    <!-- 自訂玩家名稱彈出視窗 (Modal) -->
-    <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm transition-opacity">
-        <div class="w-full max-w-md rounded-3xl bg-white dark:bg-cyber-card border-2 border-cyan-500/50 p-6 sm:p-8 shadow-2xl transform transition-all">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="text-cyan-500">🎮</span>
-                    <span>設定你的基地名稱</span>
-                </h3>
-                <button onclick="closeNameModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-            
-            <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">
-                輸入你的玩家代號或名字，首頁標題將會即時更新並自動保存在瀏覽器中：
-            </p>
-
-            <input type="text" id="playerNameInput" placeholder="例如：阿明、Mia、無敵戰神..." maxlength="20" class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-cyan-500/40 text-slate-900 dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500 mb-5" onkeydown="if(event.key === 'Enter') savePlayerName()">
-
-            <div class="flex items-center justify-end gap-3">
-                <button onclick="closeNameModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    取消
-                </button>
-                <button onclick="savePlayerName()" class="px-6 py-2.5 rounded-xl text-sm font-black bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/30 transition-all active:scale-95">
-                    確認儲存
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 遊戲啟動與本地檔案提示訊息框 (Toast Notification) -->
-    <div id="toastBox" class="fixed bottom-6 right-6 z-50 max-w-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="rounded-2xl bg-slate-900/95 dark:bg-slate-800/95 text-white border border-cyan-500/50 px-5 py-4 shadow-2xl backdrop-blur-md flex items-start gap-3">
-            <div class="p-1.5 rounded-xl bg-cyan-500/20 text-cyan-400 mt-0.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-            </div>
-            <div>
-                <h4 id="toastTitle" class="font-bold text-sm text-cyan-300">正在啟動遊戲...</h4>
-                <p id="toastMessage" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
-            </div>
-        </div>
-    </div>
-
-    <!-- 互動邏輯腳本 -->
-    <script>
-        const DEFAULT_NAME = '（填入你的名字）';
-        const STORAGE_KEY_NAME = 'cyber_game_hub_player_name';
-        const STORAGE_KEY_THEME = 'cyber_game_hub_theme';
-
-        // 初始化載入儲存的玩家名字與主題
-        window.addEventListener('DOMContentLoaded', () => {
-            try {
-                const savedName = localStorage.getItem(STORAGE_KEY_NAME);
-                if (savedName && savedName.trim() !== '') {
-                    updateNameUI(savedName.trim());
-                }
-
-                const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
-                if (savedTheme === 'light') {
-                    document.documentElement.classList.remove('dark');
-                } else {
-                    document.documentElement.classList.add('dark');
-                }
-            } catch (error) {
-                console.warn('無法讀取本地儲存設定:', error);
-            }
-        });
-
-        // 更新畫面上的玩家名稱
-        function updateNameUI(name) {
-            const displayEl = document.getElementById('playerNameDisplay');
-            const footerEl = document.getElementById('footerPlayerName');
-            if (displayEl) displayEl.textContent = name;
-            if (footerEl) footerEl.textContent = name;
-            document.title = `${name}的遊戲基地 | Cyber Arcade Lobby`;
-        }
-
-        // 開啟編輯名稱視窗
-        function openNameModal() {
-            const modal = document.getElementById('nameModal');
-            const input = document.getElementById('playerNameInput');
-            const currentName = document.getElementById('playerNameDisplay').textContent;
-
-            input.value = currentName === DEFAULT_NAME ? '' : currentName;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => input.focus(), 50);
-        }
-
-        // 關閉編輯名稱視窗
-        function closeNameModal() {
-            const modal = document.getElementById('nameModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // 儲存玩家名稱
-        function savePlayerName() {
-            const input = document.getElementById('playerNameInput');
-            const newName = input.value.trim() || DEFAULT_NAME;
-            
-            updateNameUI(newName);
-            try {
-                localStorage.setItem(STORAGE_KEY_NAME, newName);
-            } catch (error) {
-                console.warn('無法儲存名稱至 localStorage:', error);
-            }
-
-            closeNameModal();
-            showToast('基地名稱已更新！', `歡迎來到「${newName}的遊戲基地」！`);
-        }
-
-        // 切換深色 / 淺色模式
-        function toggleTheme() {
-            const htmlEl = document.documentElement;
-            const isDark = htmlEl.classList.toggle('dark');
-            try {
-                localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
-            } catch (error) {
-                console.warn('無法儲存主題設定:', error);
-            }
-        }
-
-        // 顯示提示訊息框
-        let toastTimer = null;
-        function showToast(title, message) {
-            const toastBox = document.getElementById('toastBox');
-            document.getElementById('toastTitle').textContent = title;
-            document.getElementById('toastMessage').textContent = message;
-
-            toastBox.classList.remove('translate-y-24', 'opacity-0');
-            toastBox.classList.add('translate-y-0', 'opacity-100');
-
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toastBox.classList.remove('translate-y-0', 'opacity-100');
-                toastBox.classList.add('translate-y-24', 'opacity-0');
-            }, 4000);
-        }
-
-        // 外部連結啟動提示
-        function showLaunchToast(gameName) {
-            showToast(`正在開啟：${gameName}`, '已為你開啟新分頁前往遊戲戰場，祝你旗開得勝！');
-        }
-
-        // 處理本地檔案連結 (file:///) 的友善提示
-        function handleLocalFileClick(event) {
-            // 若目前網頁是在 http/https 預覽環境下開啟，瀏覽器安全機制會阻擋直接開啟 file:/// 連結
-            if (window.location.protocol.startsWith('http')) {
-                event.preventDefault();
-                showToast(
-                    '提示：本地檔案路徑連結',
-                    '你正在線上預覽模式中。請將此網頁存為 index.html 後直接在電腦雙擊開啟，即可順利進入 C:\\Users\\user\\Downloads\\dice.html！'
-                );
-            } else {
-                showLaunchToast('擲雙骰子大對決');
-            }
-        }
-    </script>
+    toggleBtn.addEventListener("click", () => {
+      const isDark = htmlEl.getAttribute("data-theme") === "dark";
+      htmlEl.setAttribute("data-theme", isDark ? "light" : "dark");
+      toggleBtn.textContent = isDark ? "🌙 深色模式" : "☀️ 淺色模式";
+    });
+  </script>
 </body>
 </html>
